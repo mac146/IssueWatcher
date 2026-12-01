@@ -6,7 +6,7 @@
 #
 # The default target must stay LAST, because that is what a plain `docker build` produces.
 
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -19,7 +19,7 @@ RUN npm run build
 FROM build AS mcp-package
 RUN npm run package:mcp
 
-FROM node:22-alpine AS mcp
+FROM node:25-alpine AS mcp
 ENV NODE_ENV=production \
     ISSUEWATCHER_CACHE_DIR=/data
 WORKDIR /app
@@ -32,7 +32,7 @@ VOLUME /data
 # Pass GITHUB_TOKEN with -e. `docker run -i --rm -e GITHUB_TOKEN issuewatcher-mcp --check` tests the setup.
 ENTRYPOINT ["node", "build/mcp/main.js"]
 
-FROM node:22-alpine AS runtime
+FROM node:25-alpine AS runtime
 ENV NODE_ENV=production \
     STATE_FILE=/data/state.json
 WORKDIR /app
