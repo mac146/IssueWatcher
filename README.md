@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/mac146/IssueWatcher/actions/workflows/ci.yml/badge.svg)](https://github.com/mac146/IssueWatcher/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[![Issuewatcher MCP server](https://mcprush.com/badge/issuewatcher-mcp/card.svg)](https://mcprush.com/to/issuewatcher-mcp?ref=badge)
+
 Watches the GitHub repositories you have starred, detects newly opened issues, and emails you a digest with an AI-generated summary and a suggested fix for each one.
 
 ## Use it from your AI assistant (MCP)
